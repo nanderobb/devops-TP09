@@ -1,0 +1,25 @@
+# ============================================
+# service.yml — Service PostgreSQL
+# ============================================
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: db
+  namespace: devops-portfolio
+
+  labels:
+    app: postgres-service
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: postgres
+
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
+

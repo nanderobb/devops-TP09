@@ -1,0 +1,19 @@
+# ============================================
+# pvc.yml — PersistentVolumeClaim
+# ============================================
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+
+metadata:
+  name: postgres-pvc
+  namespace: devops-portfolio
+
+spec:
+  accessModes:
+    - ReadWriteOnce
+
+  resources:
+    requests:
+      storage: 1Gi
+
